@@ -1,0 +1,440 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para minha Cerejinha ❤️</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora&display=swap">
+
+<style>
+:root {
+  --ceu: #141a46;
+  --luz: #ffe6a3;
+  --texto: #eef0ff;
+  --rosa: #ff8fab;
+  box-sizing: border-box;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ceu);
+  color: var(--texto);
+  font: 1.05rem/1.7 Lora, Georgia, serif;
+  text-align: center;
+
+  background-image:
+    radial-gradient(1px 1px at 20px 30px,#fff,transparent),
+    radial-gradient(1px 1px at 110px 140px,#ffffff99,transparent),
+    radial-gradient(2px 2px at 170px 60px,#ffffff66,transparent);
+
+  background-size: 200px 200px;
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+h1, summary, #frase {
+  font-family: "Dancing Script", cursive;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 11vw, 4rem);
+  line-height: 1.15;
+  margin: 0 0 .8rem;
+}
+
+.subtitulo {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.mapa {
+  position: relative;
+  margin: 2rem 1rem;
+  aspect-ratio: 100 / 90;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+line {
+  stroke: var(--rosa);
+  stroke-width: .8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset .6s, opacity .3s;
+}
+
+line.on {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+.estrela {
+  position: absolute;
+  translate: -50% -50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  color: var(--luz);
+  cursor: pointer;
+  text-shadow: 0 0 10px var(--luz);
+  transition: scale .3s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.estrela.on {
+  color: var(--rosa);
+  text-shadow: 0 0 16px var(--rosa);
+  scale: 1.3;
+}
+
+.completo svg {
+  filter: drop-shadow(0 0 8px var(--rosa));
+}
+
+#frase {
+  font-size: 2rem;
+  line-height: 1.4;
+  min-height: 6rem;
+  margin: 1.5rem 0 .5rem;
+  color: var(--luz);
+  padding: 0 .5rem;
+}
+
+#conta {
+  font-size: .9rem;
+  opacity: .8;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+details {
+  margin-top: 2rem;
+  background: #ffe9ef;
+  color: #3d0f26;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 0 25px #ff8fab33;
+  animation: aparecer 1s ease;
+}
+
+summary {
+  font-size: 1.9rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+details p {
+  text-align: left;
+  font-size: .98rem;
+  line-height: 1.9;
+}
+
+.assinatura {
+  text-align: center !important;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.8rem !important;
+  margin-top: 1.5rem;
+}
+
+.rodape {
+  margin-top: 2rem;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.4rem;
+  color: var(--rosa);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  line, .estrela {
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+  <h1>Minha Cerejinha, fiz um pedacinho do céu para você ❤️</h1>
+
+  <p class="subtitulo">
+    Cada estrelinha guarda um pedacinho do que sinto por você.
+    Toque em uma delas, meu amor. ✨
+  </p>
+
+  <div class="mapa" id="mapa">
+    <svg viewBox="0 0 100 90" aria-hidden="true"></svg>
+  </div>
+
+  <p id="frase" aria-live="polite">
+    Cada estrela é um motivo para te amar. ✨
+  </p>
+
+  <p id="conta">0 de 16 estrelas acesas</p>
+
+  <details id="carta" hidden>
+
+    <summary>Abra sua cartinha, meu amor 💌</summary>
+
+    <p>Minha Cerejinha, ❤️</p>
+
+    <p>
+      Se eu pudesse, colocaria seu nome em cada estrela desse céu.
+      Mas acho que nem todas elas seriam suficientes para representar
+      o carinho que tenho por você.
+    </p>
+
+    <p>
+      Às vezes fico pensando em como uma pessoa consegue chegar e,
+      aos poucos, se tornar tão especial. Você, com esse seu jeitinho,
+      suas brincadeiras, seu lado bravo, suas provocações e esse coração
+      que tenho a oportunidade de conhecer cada dia um pouquinho mais.
+    </p>
+
+    <p>
+      Eu gosto de nós. Gosto das nossas conversas, das nossas risadas,
+      dos nossos momentos juntos e até das pequenas coisas que talvez
+      pareçam bobas, mas que para mim fazem toda a diferença.
+    </p>
+
+    <p>
+      Não quero que a nossa história seja perfeita. Quero que seja
+      verdadeira. Que a gente tenha paciência um com o outro, que saiba
+      conversar, respeitar, cuidar e, principalmente, escolher ficar.
+    </p>
+
+    <p>
+      Quero que Deus esteja sempre à frente da nossa história,
+      guiando nossos passos e abençoando aquilo que estamos construindo.
+    </p>
+
+    <p>
+      E se um dia você esquecer o quanto é especial, espero conseguir
+      te lembrar, de todas as formas possíveis.
+    </p>
+
+    <p>
+      Obrigado por ser minha Princesa, minha flor do dia, minha Cerejinha.
+    </p>
+
+    <p>
+      Com carinho, amor e um tantinho de implicância...
+    </p>
+
+    <p class="assinatura">
+      Do seu Bê. ❤️
+    </p>
+
+  </details>
+
+  <p class="rodape">
+    Para sempre, seu Bê ♥
+  </p>
+
+</main>
+
+<script>
+
+// Motivos especiais para minha Dai ❤️
+
+const frases = [
+
+  "Seu sorriso tem um jeito inexplicável de melhorar meu dia. ❤️",
+
+  "Até seu jeitinho brava e debochada consegue me arrancar um sorriso.",
+
+  "Eu amo quando você me chama de Bê. 🥹",
+
+  "Você chegou e fez meus dias terem um significado ainda mais bonito.",
+
+  "Gosto de cada conversa nossa, até das mais bobas.",
+
+  "Seu abraço é um dos lugares onde eu mais gosto de estar.",
+
+  "Eu amo seu jeitinho, até quando você finge que não é carinhosa.",
+
+  "Você é minha flor do dia, mesmo quando o dia está nublado. 🌷",
+
+  "Adoro nossas brincadeiras, nossas provocações e nossas risadas.",
+
+  "Com você, até um simples sorvete se transforma em uma lembrança especial.",
+
+  "Admiro a mulher que você é e a força que existe em você.",
+
+  "Quero ser alguém que te faça sorrir, se sentir amada e segura.",
+
+  "Amo poder compartilhar minha fé e meus sonhos com você. 🙏",
+
+  "Não quero apenas momentos bonitos. Quero construir uma história bonita ao seu lado.",
+
+  "Quero continuar descobrindo novos motivos para me apaixonar por você.",
+
+  "Entre tantas estrelas, meu coração escolheu você. Minha Princesinha. ❤️"
+
+];
+
+const mapa = document.getElementById("mapa");
+const svg = mapa.querySelector("svg");
+
+const total = frases.length;
+const acesas = new Set();
+const linhas = [];
+
+// Coordenadas das estrelas formando um coração
+
+const pontos = frases.map((_, i) => {
+
+  const t = i / total * 2 * Math.PI;
+
+  const x = 16 * Math.sin(t) ** 3;
+
+  const y =
+    13 * Math.cos(t)
+    - 5 * Math.cos(2 * t)
+    - 2 * Math.cos(3 * t)
+    - Math.cos(4 * t);
+
+  return [
+    50 + x * 3,
+    39 - y * 2.9
+  ];
+
+});
+
+// Criando estrelas e conexões
+
+pontos.forEach(([x, y], i) => {
+
+  const [x2, y2] = pontos[(i + 1) % total];
+
+  const linha = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    "line"
+  );
+
+  Object.entries({
+    x1: x,
+    y1: y,
+    x2: x2,
+    y2: y2,
+    pathLength: 1
+  }).forEach(([k, v]) => {
+    linha.setAttribute(k, v);
+  });
+
+  svg.appendChild(linha);
+  linhas.push(linha);
+
+  const botao = document.createElement("button");
+
+  botao.className = "estrela";
+  botao.textContent = "★";
+
+  botao.setAttribute(
+    "aria-label",
+    "Estrela " + (i + 1)
+  );
+
+  botao.style.left = x + "%";
+  botao.style.top = (y / 90 * 100) + "%";
+
+  botao.onclick = () => {
+
+    // Evita contar a mesma estrela mais de uma vez
+
+    if (acesas.has(i)) return;
+
+    acesas.add(i);
+
+    botao.classList.add("on");
+
+    document.getElementById("frase").textContent =
+      frases[i];
+
+    document.getElementById("conta").textContent =
+      acesas.size + " de " + total + " estrelas acesas";
+
+    // Desenha o coração progressivamente
+
+    linhas.forEach((ln, j) => {
+
+      ln.classList.toggle(
+        "on",
+        acesas.has(j) &&
+        acesas.has((j + 1) % total)
+      );
+
+    });
+
+    // Quando todas as estrelas estiverem acesas
+
+    if (acesas.size === total) {
+
+      mapa.classList.add("completo");
+
+      document.getElementById("frase").textContent =
+        "E assim, estrela por estrela, meu coração se completa com você. ❤️";
+
+      document.getElementById("conta").textContent =
+        "16 de 16 estrelas acesas! ❤️";
+
+      const carta = document.getElementById("carta");
+
+      carta.hidden = false;
+
+      carta.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+    }
+
+  };
+
+  mapa.appendChild(botao);
+
+});
+
+</script>
+
+</body>
+</html>
